@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="studio-token" content="__TOKEN__"><title>Pocket Printer Studio</title><link rel="stylesheet" href="/style.css"></head>
+<body>
+<header><div class="brand"><div class="logo">▥</div><div><strong>Pocket Printer Studio</strong><small>THERMAL LABEL EDITOR</small></div></div><div class="head-actions"><span id="usb" class="pill">● USB</span><button id="check">Verifica USB</button><button id="settingsButton" title="Configurazione">⚙ <span>Configurazione</span></button><button id="undo" title="Annulla Ctrl+Z">↶</button><button id="redo" title="Ripristina Ctrl+Y">↷</button><button id="save">Salva progetto</button><button id="open">Apri</button><button id="cancelPrint" hidden>Interrompi invii</button><button id="print" class="primary">▣ Stampa</button></div></header>
+<main>
+<aside class="tools panel"><h3>Elementi</h3><div id="toolgrid">
+<button data-add="text"><b>T</b>Testo</button><button data-add="qr"><b>▦</b>QR code</button>
+<button data-add="barcode"><b>▥</b>Codice a barre</button><button id="image"><b>▧</b>Immagine</button>
+<button data-add="box"><b>□</b>Rettangolo</button><button data-add="ellipse"><b>○</b>Ellisse</button>
+<button data-add="line"><b>―</b>Linea</button><button id="pdf"><b>▤</b>PDF</button>
+</div><h3>Modelli</h3><div class="templates" id="templates"></div><button id="storeTemplate" class="wide">＋ Salva modello</button>
+<h3>Dati</h3><button id="table" class="wide">Importa CSV / Excel</button><div id="tableInfo" class="muted">Nessun file caricato</div><div id="fields"></div>
+<h3>Livelli</h3><div id="layers"></div><div class="row"><button id="up">↑</button><button id="down">↓</button><button id="duplicate">Copia</button><button id="remove" class="danger">Elimina</button></div>
+</aside>
+<section class="workspace panel">
+<div class="sectionhead"><div><div class="eyebrow">AREA DI LAVORO</div><h2>Anteprima etichetta</h2></div><div class="seg"><button id="design" class="active">Progetto</button><button id="mono">Stampa B/N</button></div></div>
+<div class="papercontrols"><label>Supporto<select id="paper"><option value="label">Etichette 50 × 15 mm</option><option value="roll">Carta continua 55 mm</option></select></label><label>Lunghezza (mm)<input id="length" type="number" min="6" max="1000" value="15"></label><label class="inline"><input id="autoLength" type="checkbox" checked> Automatica</label><div class="zoomtools"><button id="zoomOut" title="Riduci">−</button><input id="zoom" type="range" min="25" max="600" step="5" value="150" aria-label="Zoom"><span id="zoomValue">150%</span><button id="zoomIn" title="Ingrandisci">＋</button><button id="fitZoom">Adatta</button></div></div>
+<div id="stage"><div id="sheet"><canvas id="canvas"></canvas></div></div>
+<div class="hint">Trascina gli elementi per spostarli. Usa il quadratino per ridimensionarli. Ctrl + rotella modifica lo zoom.</div>
+<div id="pdfControls" hidden><button id="prevPdf">‹</button><span id="pdfPage"></span><button id="nextPdf">›</button><button id="fitPdf">Adatta PDF alla larghezza</button><button id="allPdf">Stampa tutte le pagine</button></div>
+<div class="printPanel"><div class="sectionhead"><h3>Impostazioni stampa</h3></div>
+<div class="printcontrols"><label>Copie<input id="copies" type="number" min="1" max="100" value="1"></label><label>Contrasto<input id="contrast" type="range" min="60" max="210" value="150"></label><label>Sequenza da<input id="start" type="number" value="1"></label><label>Righe dati<select id="rows"><option value="one">Riga corrente</option><option value="all">Tutte</option></select></label></div>
+<div class="extraControls"><label class="inline"><input id="numbered" type="checkbox"> Numerazione progressiva per copia</label><label>Densità testina (sperimentale)<select id="density"><option value="">Predefinita</option><option value="0">Leggera</option><option value="1">Normale</option><option value="2">Scura</option></select></label></div>
+<details class="printHelp"><summary>Informazioni sulla densità e sul contrasto</summary><p class="muted">La densità della testina è sperimentale e potrebbe restare memorizzata nella stampante. Il contrasto modifica l’anteprima B/N.</p></details><div id="rowControl" hidden><label>Riga corrente <input id="rowIndex" type="number" min="1" value="1"></label></div>
+</div><div id="saveStatus" class="muted">Salvataggio locale</div><div id="message" role="status">Pronto.</div>
+</section>
+<aside class="properties panel"><h3>Proprietà</h3><div id="props"><p class="muted">Seleziona un elemento.</p></div><hr><h3>Progetto</h3><p class="muted">Le modifiche sono salvate automaticamente sul PC. Salva il progetto per conservarne una copia.</p><button id="new" class="wide">Nuovo progetto</button><button id="exportPng" class="wide">Esporta anteprima PNG</button></aside>
+</main>
+<input type="file" id="fileImage" accept="image/*" hidden><input type="file" id="filePdf" accept=".pdf,application/pdf" hidden><input type="file" id="fileTable" accept=".csv,.xlsx,.xls,.xlsb,.ods" hidden><input type="file" id="fileProject" accept=".json,application/json" hidden>
+<script src="/i18n.js"></script><script src="/vendor/qrcode.js"></script><script src="/vendor/jsbarcode.js"></script><script src="/app.js"></script>
+<dialog id="settingsDialog">
+<div class="dialogHead"><div><div class="eyebrow">Pocket Printer Studio</div><h2>Configurazione</h2></div><button id="closeSettings" title="Chiudi">✕</button></div>
+<label>Lingua<select id="language"><option value="it">Italiano</option><option value="en">English</option><option value="fr">Français</option></select></label>
+<h3>Istruzioni di utilizzo</h3>
+<ol><li>Collega e accendi la stampante tramite USB, poi verifica lo stato USB.</li><li>Scegli il supporto e aggiungi testo, immagini, QR o codici a barre.</li><li>Trascina gli elementi e regola le proprietà. Usa Adatta per vedere tutto il supporto.</li><li>Controlla Stampa B/N prima di inviare la stampa. Sul rotolo la lunghezza può essere automatica.</li><li>Salva il progetto per riaprirlo. Importa CSV o Excel per le stampe in serie.</li></ol>
+<div class="aboutCard"><h3>Crediti</h3><p>Versione del software 1.01</p><p>Da un’idea di CDO, sviluppato con Codex.</p><p>Testato solo con la stampante Crafts&amp;Co.</p><p>Non ci assumiamo alcuna responsabilità per il funzionamento e l’utilizzo del software.</p></div>
+</dialog></body></html>

@@ -1,0 +1,28 @@
+name: Windows build
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test
+        run: cargo test --locked
+      - name: Build
+        run: cargo build --release --locked
+      - name: Package
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force dist | Out-Null
+          Copy-Item target/release/pocket-printer-studio.exe dist/PocketPrinterStudio.exe
+          $dll = Get-ChildItem "$env:USERPROFILE/.cargo/registry/src" -Recurse -Filter WebView2Loader.dll | Where-Object { $_.FullName -match 'x64[\\/]WebView2Loader.dll$' } | Select-Object -First 1
+          if (!$dll) { throw 'WebView2Loader.dll x64 non trovata' }
+          Copy-Item $dll.FullName dist/WebView2Loader.dll
+          Copy-Item README.md dist/README.md
+          Compress-Archive -Path dist/* -DestinationPath PocketPrinterStudio-1.01-windows-x64.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: PocketPrinterStudio-windows-x64
+          path: PocketPrinterStudio-1.01-windows-x64.zip
