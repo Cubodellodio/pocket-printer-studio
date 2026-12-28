@@ -1,48 +1,58 @@
 # Pocket Printer Studio
 
-Editor desktop per etichette termiche su Windows. Versione 1.01.
+A Windows desktop application for designing and printing thermal labels over USB.
+Version **1.01** is built with Rust and a WebView2 interface.
 
-## Avvio
+![Pocket Printer Studio showing a label with text and a QR code](docs/images/pocket-printer-studio.png)
 
-Scarica il pacchetto Windows dalla sezione Releases, estrailo e avvia
-`PocketPrinterStudio.exe`. Mantieni `WebView2Loader.dll` nella stessa cartella.
-È richiesto Microsoft Edge WebView2 Runtime. Collega e accendi la stampante
-tramite USB prima di verificare la connessione.
+## Features
 
-## Utilizzo
+- Design labels with text, images, QR codes, barcodes, shapes and PDF pages.
+- Move and resize elements on the canvas, adjust their properties and use zoom or fit to view.
+- Switch between the design preview and the black-and-white print preview.
+- Use 50 × 15 mm labels or 55 mm continuous paper with automatic length adjustment.
+- Import CSV or Excel data for batch printing, copies and sequential numbering.
+- Save and reopen projects, reuse templates and export a PNG preview.
+- Choose English, French or Italian in Settings. Usage instructions and credits are included.
 
-1. Scegli le etichette 50 × 15 mm oppure la carta continua da 55 mm.
-2. Aggiungi testo, immagini, QR, codici a barre, forme o un PDF. Trascina gli
-   elementi e modifica le proprietà nel pannello laterale.
-3. Usa lo zoom e Adatta per regolare la vista. Sul rotolo continuo la lunghezza
-   automatica si aggiorna in base al contenuto.
-4. Controlla Progetto e Stampa B/N. Regola contrasto, copie ed eventualmente
-   numerazione o righe importate da CSV/Excel.
-5. Premi Stampa. Salva il progetto per riaprirlo in seguito. Le modifiche vengono
-   salvate automaticamente sul PC.
+## Printer compatibility and Windows driver
 
-La configurazione permette di scegliere italiano, inglese o francese e contiene
-le istruzioni. Le immagini vengono convertite in bianco e nero per la stampa
-termica. Il risultato dipende dalla carta e dalle impostazioni. La densità della
-testina è sperimentale e può restare memorizzata nella stampante.
+Tested with the **Crafts&Co Mini Pocket Printer (D1S)** in earlier working versions.
+Other printers have not been tested. Physical printing with version 1.01 still
+needs confirmation on the device.
 
-## Compilazione
+The application uses the Windows USB device interface and native Windows APIs
+(SetupAPI, CreateFile and WriteFile) to send print data directly to the detected
+D1S. It relies on the device driver exposing a compatible USB interface in
+Windows. It does not install a custom driver or use the Windows print spooler.
+A USB connection that only charges the printer will not work.
 
-Su Windows installa Rust con il toolchain Windows e i prerequisiti del linker.
-Esegui `cargo build --release --locked`. L'eseguibile si trova in
-`target/release/pocket-printer-studio.exe`. Distribuisci anche
-`WebView2Loader.dll` per x64 fornita dal runtime di compilazione WebView2.
-Per i test esegui `cargo test --locked`.
+## Install and use
 
-L'interfaccia è incorporata nell'eseguibile. Rust gestisce la connessione USB
-e il salvataggio locale. Il progetto include PDF.js, JsBarcode e QR Code
-Generator. Le relative licenze sono in `web/vendor`.
+1. Download the Windows x64 ZIP from [Releases](https://github.com/Cubodellodio/pocket-printer-studio/releases).
+2. Extract it and keep WebView2Loader.dll beside PocketPrinterStudio.exe.
+3. Install Microsoft Edge WebView2 Runtime if it is not already present.
+4. Connect and switch on the printer, then select **Check USB**.
+5. Choose the media, add elements and inspect **Print B&W** before printing.
 
-## Crediti e compatibilità
+Thermal output is monochrome. Image appearance depends on the paper and print
+settings. Printhead density is experimental and may remain stored on the printer.
 
-Da un’idea di CDO, sviluppato con Codex.
-Testato solo con la stampante Crafts&Co. La compatibilità con altre stampanti
-non è garantita.
+## Build from source
 
-Non ci assumiamo alcuna responsabilità per il funzionamento e l’utilizzo del
-software.
+Install the Windows Rust toolchain and its linker prerequisites, then run:
+
+    cargo test --locked
+    cargo build --release --locked
+
+The executable is in target/release/pocket-printer-studio.exe. For distribution,
+include the x64 WebView2Loader.dll supplied by the WebView2 build dependencies.
+The interface is embedded in the executable. Rust handles USB communication and
+local project storage. The UI uses PDF.js, JsBarcode and QR Code Generator.
+Third-party licenses are in web/vendor.
+
+## Credits and disclaimer
+
+An idea by CDO, developed with Codex.
+
+No responsibility is accepted for the operation or use of this software.
