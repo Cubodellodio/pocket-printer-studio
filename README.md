@@ -56,3 +56,7 @@ Third-party licenses are in web/vendor.
 An idea by CDO, developed with Codex.
 
 No responsibility is accepted for the operation or use of this software.
+
+## License
+
+Pocket Printer Studio is available under the [MIT License](LICENSE). Third-party components retain their respective licenses.
