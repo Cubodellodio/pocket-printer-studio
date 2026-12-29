@@ -3,7 +3,7 @@ use tao::{
     dpi::LogicalSize,
     event::{Event, WindowEvent},
     event_loop::{ControlFlow, EventLoop},
-    window::WindowBuilder,
+    window::{Icon, WindowBuilder},
 };
 use wry::{WebContext, WebViewBuilder};
 #[link(name = "user32")]
@@ -24,6 +24,9 @@ pub fn run(url: &str, data: PathBuf) {
     let events = EventLoop::new();
     let window = match WindowBuilder::new()
         .with_title("Pocket Printer Studio")
+        .with_window_icon(
+            Icon::from_rgba(include_bytes!("../assets/icon.rgba").to_vec(), 256, 256).ok(),
+        )
         .with_inner_size(LogicalSize::new(1360., 850.))
         .with_min_inner_size(LogicalSize::new(850., 600.))
         .build(&events)

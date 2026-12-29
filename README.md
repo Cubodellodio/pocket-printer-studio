@@ -1,5 +1,7 @@
 # Pocket Printer Studio
 
+<img src="assets/icon.png" width="96" alt="Pocket Printer Studio icon">
+
 A Windows desktop application for designing and printing thermal labels over USB.
 Version **1.01** is built with Rust and a WebView2 interface.
 
